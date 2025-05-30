@@ -6,7 +6,7 @@ import {
   ControlPage,
   PageAlert,
   PageDialogBox,
-  PageLoading
+  PageLoading,
 } from "./components";
 import { USER_ROLE } from "./config";
 import { NotFound } from "./pages";
@@ -16,7 +16,7 @@ import { getUser, initSelectedGame } from "./utils";
 const theme = createTheme({
   palette: {
     primary: {
-      main: `#0e778d`,
+      main: `#749e47`,
     },
     secondary: {
       main: `#444`,
