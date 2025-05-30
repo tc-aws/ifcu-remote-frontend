@@ -1,9 +1,17 @@
 import { Box, Button } from "@mui/material";
 import { postReq2 } from "../../utils";
+import { useDispatch } from "react-redux";
 
 export const ControlPage: React.FC = () => {
-  const handleAlarm = async() => {
-    await postReq2(){}
+  const dispatch = useDispatch();
+  
+  const handleAlarm = async () => {
+    await postReq2(
+      {
+        path: "/warning-system/update",
+      },
+      dispatch
+    );
   };
 
   return (
