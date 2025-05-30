@@ -26,5 +26,4 @@ export * from "./Records";
 export * from "./SelectField";
 export * from "./TabPage";
 export * from "./ToolBar";
-export * from "./Welcome";
 export * from "./WinRatePieChart";

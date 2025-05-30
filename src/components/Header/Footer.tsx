@@ -13,5 +13,5 @@ const FooterContainer = styled.div`
 `;
 
 export const Footer: React.FC = () => {
-  return <FooterContainer>TCG SPHERE © 2025</FooterContainer>;
+  return <FooterContainer>RGT © 2025</FooterContainer>;
 };
