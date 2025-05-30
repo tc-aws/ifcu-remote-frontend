@@ -6,8 +6,7 @@ import {
   ControlPage,
   PageAlert,
   PageDialogBox,
-  PageLoading,
-  Welcome,
+  PageLoading
 } from "./components";
 import { USER_ROLE } from "./config";
 import { NotFound } from "./pages";

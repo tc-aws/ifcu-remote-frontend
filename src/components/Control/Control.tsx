@@ -4,7 +4,7 @@ import { useDispatch } from "react-redux";
 
 export const ControlPage: React.FC = () => {
   const dispatch = useDispatch();
-  
+
   const handleAlarm = async () => {
     await postReq2(
       {
@@ -16,7 +16,9 @@ export const ControlPage: React.FC = () => {
 
   return (
     <Box>
-      <Button onClick={handleAlarm}>手動警告</Button>
+      <Button variant={"contained"} onClick={handleAlarm}>
+        手動警告
+      </Button>
     </Box>
   );
 };
