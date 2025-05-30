@@ -4,6 +4,7 @@ export * from "./BatchIcon";
 export * from "./Buttons";
 export * from "./Card";
 export * from "./Carousel";
+export * from "./Control";
 export * from "./ComingSoon";
 export * from "./RichEditor";
 export * from "./Date";
