@@ -15,8 +15,12 @@ export const ControlPage: React.FC = () => {
   };
 
   return (
-    <Box>
-      <Button variant={"contained"} onClick={handleAlarm}>
+    <Box className="flex justify-center items-center w-screen h-screen">
+      <Button
+        className="w-[200px] h-[50px]"
+        variant={"contained"}
+        onClick={handleAlarm}
+      >
         手動警告
       </Button>
     </Box>
