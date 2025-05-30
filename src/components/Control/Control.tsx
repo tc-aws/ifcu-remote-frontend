@@ -2,13 +2,23 @@ import { Box, Button } from "@mui/material";
 import { postReq2 } from "../../utils";
 import { useDispatch } from "react-redux";
 
+export enum WARNING_CODE {
+  HSWW_YELLOW = "HSWW_YELLOW",
+  HSWW_RED = "HSWW_RED",
+  HSWW_BLACK = "HSWW_BLACK",
+  HSWW_CANCEL = "HSWW_CANCEL",
+}
+
 export const ControlPage: React.FC = () => {
   const dispatch = useDispatch();
 
-  const handleAlarm = async () => {
+  const handleAlarm = async (warningCode: WARNING_CODE) => {
     await postReq2(
       {
         path: "/warning-system/update",
+        data: {
+          warningCode,
+        },
       },
       dispatch
     );
@@ -19,9 +29,30 @@ export const ControlPage: React.FC = () => {
       <Button
         className="w-[200px] h-[50px]"
         variant={"contained"}
-        onClick={handleAlarm}
+        onClick={() => handleAlarm(WARNING_CODE.HSWW_YELLOW)}
       >
-        手動警告
+        手動警告（黃色戶外）
+      </Button>
+      <Button
+        className="w-[200px] h-[50px]"
+        variant={"contained"}
+        onClick={() => handleAlarm(WARNING_CODE.HSWW_RED)}
+      >
+        手動警告（紅色戶外）
+      </Button>
+      <Button
+        className="w-[200px] h-[50px]"
+        variant={"contained"}
+        onClick={() => handleAlarm(WARNING_CODE.HSWW_BLACK)}
+      >
+        手動警告（黑色戶外）
+      </Button>
+      <Button
+        className="w-[200px] h-[50px]"
+        variant={"contained"}
+        onClick={() => handleAlarm(WARNING_CODE.HSWW_CANCEL)}
+      >
+        取消警告
       </Button>
     </Box>
   );
