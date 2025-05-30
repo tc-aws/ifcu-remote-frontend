@@ -15,7 +15,7 @@ export const ControlPage: React.FC = () => {
   const handleAlarm = async (warningCode: WARNING_CODE) => {
     await postReq2(
       {
-        path: "/warning-system/update",
+        path: "/warning-system/manual-publish",
         data: {
           warningCode,
         },
@@ -25,15 +25,17 @@ export const ControlPage: React.FC = () => {
   };
 
   return (
-    <Box className="flex justify-center items-center w-screen h-screen">
+    <Box className="flex flex-col gap-4 justify-center items-center w-screen h-screen">
       <Button
-        className="w-[200px] h-[50px]"
+        sx={{ background: "orange" }}
+        className="w-[200px] h-[50px] "
         variant={"contained"}
         onClick={() => handleAlarm(WARNING_CODE.HSWW_YELLOW)}
       >
         手動警告（黃色戶外）
       </Button>
       <Button
+        sx={{ background: "red" }}
         className="w-[200px] h-[50px]"
         variant={"contained"}
         onClick={() => handleAlarm(WARNING_CODE.HSWW_RED)}
@@ -41,6 +43,7 @@ export const ControlPage: React.FC = () => {
         手動警告（紅色戶外）
       </Button>
       <Button
+        sx={{ background: "black" }}
         className="w-[200px] h-[50px]"
         variant={"contained"}
         onClick={() => handleAlarm(WARNING_CODE.HSWW_BLACK)}
@@ -48,6 +51,7 @@ export const ControlPage: React.FC = () => {
         手動警告（黑色戶外）
       </Button>
       <Button
+        sx={{ background: "grey" }}
         className="w-[200px] h-[50px]"
         variant={"contained"}
         onClick={() => handleAlarm(WARNING_CODE.HSWW_CANCEL)}
