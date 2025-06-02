@@ -3,7 +3,7 @@ import { postReq2 } from "../../utils";
 import { useDispatch } from "react-redux";
 
 export enum WARNING_CODE {
-  HSWW_YELLOW = "HSWW_YELLOW",
+  HSWW_AMBER = "HSWW_AMBER",
   HSWW_RED = "HSWW_RED",
   HSWW_BLACK = "HSWW_BLACK",
   HSWW_CANCEL = "HSWW_CANCEL",
@@ -30,7 +30,7 @@ export const ControlPage: React.FC = () => {
         sx={{ background: "orange" }}
         className="w-[200px] h-[50px]"
         variant={"contained"}
-        onClick={() => handleAlarm(WARNING_CODE.HSWW_YELLOW)}
+        onClick={() => handleAlarm(WARNING_CODE.HSWW_AMBER)}
       >
         手動警報（黃色戶外）
       </Button>
