@@ -28,11 +28,11 @@ export const ControlPage: React.FC = () => {
     <Box className="flex flex-col gap-4 justify-center items-center w-screen h-screen">
       <Button
         sx={{ background: "orange" }}
-        className="w-[200px] h-[50px] "
+        className="w-[200px] h-[50px]"
         variant={"contained"}
         onClick={() => handleAlarm(WARNING_CODE.HSWW_YELLOW)}
       >
-        手動警告（黃色戶外）
+        手動警報（黃色戶外）
       </Button>
       <Button
         sx={{ background: "red" }}
@@ -40,7 +40,7 @@ export const ControlPage: React.FC = () => {
         variant={"contained"}
         onClick={() => handleAlarm(WARNING_CODE.HSWW_RED)}
       >
-        手動警告（紅色戶外）
+        手動警報（紅色戶外）
       </Button>
       <Button
         sx={{ background: "black" }}
@@ -48,7 +48,7 @@ export const ControlPage: React.FC = () => {
         variant={"contained"}
         onClick={() => handleAlarm(WARNING_CODE.HSWW_BLACK)}
       >
-        手動警告（黑色戶外）
+        手動警報（黑色戶外）
       </Button>
       <Button
         sx={{ background: "grey" }}
@@ -56,7 +56,7 @@ export const ControlPage: React.FC = () => {
         variant={"contained"}
         onClick={() => handleAlarm(WARNING_CODE.HSWW_CANCEL)}
       >
-        取消警告
+        取消警報
       </Button>
     </Box>
   );
