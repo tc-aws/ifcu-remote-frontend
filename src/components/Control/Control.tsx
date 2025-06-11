@@ -15,45 +15,48 @@ import {
 } from "../../utils";
 import { PageLayout } from "../PageLayout";
 
-const buttonMapping = [
+const buttonMappingOutdoor = [
   {
     id: WARNING_CODE.HSWW_AMBER_OUTDOOR,
-    text: "發出黃色室内警報",
+    text: "發出黃色警報 (戶外)",
     color: "orange",
   },
   {
     id: WARNING_CODE.HSWW_RED_OUTDOOR,
-    text: "發出紅色戶外警報",
+    text: "發出紅色警報 (戶外)",
     color: "red",
   },
   {
     id: WARNING_CODE.HSWW_BLACK_OUTDOOR,
-    text: "發出黑色戶外警報",
+    text: "發出黑色警報 (戶外)",
     color: "black",
   },
   {
     id: WARNING_CODE.HSWW_CANCEL_OUTDOOR,
-    text: "取消戶外警報",
+    text: "取消警報",
     color: "grey",
   },
+];
+
+const buttonMappingIndoor = [
   {
     id: WARNING_CODE.HSWW_AMBER_INDOOR,
-    text: "發出黃色室内警報",
+    text: "發出黃色警報 (室内)",
     color: "orange",
   },
   {
     id: WARNING_CODE.HSWW_RED_INDOOR,
-    text: "發出紅色室内警報",
+    text: "發出紅色警報 (室内)",
     color: "red",
   },
   {
     id: WARNING_CODE.HSWW_BLACK_INDOOR,
-    text: "發出黑色室内警報",
+    text: "發出黑色警報 (室内)",
     color: "black",
   },
   {
     id: WARNING_CODE.HSWW_CANCEL_INDOOR,
-    text: "取消室内警報",
+    text: "取消警報",
     color: "grey",
   },
 ];
@@ -92,7 +95,7 @@ export const ControlPage: React.FC = () => {
   return (
     <PageLayout>
       <Box className="flex flex-col gap-4 justify-center items-center w-full h-screen bg-(--color-secondary)">
-        <Box>暑熱天氣警報系統</Box>
+        <Box className="text-2xl">暑熱天氣警報系統</Box>
 
         <FormGroup className="text-(--color-primary)">
           <FormControlLabel
@@ -111,21 +114,43 @@ export const ControlPage: React.FC = () => {
           />
         </FormGroup>
 
-        {buttonMapping.map(({ id, text, color }) => {
-          const disabled = systemMode === SYSTEM_MODE.AUTO;
-          return (
-            <Button
-              key={id}
-              className="w-[200px] h-[50px]"
-              variant={"contained"}
-              sx={{ background: color }}
-              onClick={() => handleAlarm(id)}
-              disabled={disabled}
-            >
-              {text}
-            </Button>
-          );
-        })}
+        <Box className="flex gap-4">
+          <Box className="flex flex-col gap-4">
+            {buttonMappingOutdoor.map(({ id, text, color }) => {
+              const disabled = systemMode === SYSTEM_MODE.AUTO;
+              return (
+                <Button
+                  key={id}
+                  className="w-[200px] h-[50px]"
+                  variant={"contained"}
+                  sx={{ background: color }}
+                  onClick={() => handleAlarm(id)}
+                  disabled={disabled}
+                >
+                  {text}
+                </Button>
+              );
+            })}
+          </Box>
+
+          <Box className="flex flex-col gap-4">
+            {buttonMappingIndoor.map(({ id, text, color }) => {
+              const disabled = systemMode === SYSTEM_MODE.AUTO;
+              return (
+                <Button
+                  key={id}
+                  className="w-[200px] h-[50px]"
+                  variant={"contained"}
+                  sx={{ background: color }}
+                  onClick={() => handleAlarm(id)}
+                  disabled={disabled}
+                >
+                  {text}
+                </Button>
+              );
+            })}
+          </Box>
+        </Box>
       </Box>
     </PageLayout>
   );
