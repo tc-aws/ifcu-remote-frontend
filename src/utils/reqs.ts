@@ -11,7 +11,7 @@ export const postReq2 = async (
     data?: any;
     headers?: any;
   },
-  dispatch: any
+  dispatch: any,
 ): Promise<any> => {
   dispatch(setPageLoading(true));
   await sleep();

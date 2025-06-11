@@ -1,16 +1,22 @@
 import { Box, Button } from "@mui/material";
 import { postReq2 } from "../../utils";
 import { useDispatch } from "react-redux";
-
-export enum WARNING_CODE {
-  HSWW_AMBER = "HSWW_AMBER",
-  HSWW_RED = "HSWW_RED",
-  HSWW_BLACK = "HSWW_BLACK",
-  HSWW_CANCEL = "HSWW_CANCEL",
-}
+import { WARNING_CODE } from "../../utils";
 
 export const ControlPage: React.FC = () => {
   const dispatch = useDispatch();
+
+  const handleSystemMode = async (warningCode: WARNING_CODE) => {
+    await postReq2(
+      {
+        path: "/warning-system/change-mode",
+        data: {
+          mode,
+        },
+      },
+      dispatch
+    );
+  };
 
   const handleAlarm = async (warningCode: WARNING_CODE) => {
     await postReq2(
