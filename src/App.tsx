@@ -11,7 +11,7 @@ import {
 import { USER_ROLE } from "./config";
 import { NotFound } from "./pages";
 import { RootState } from "./state/store";
-import { getUser, initSelectedGame } from "./utils";
+import { getUser } from "./utils";
 
 const theme = createTheme({
   palette: {
@@ -23,10 +23,6 @@ const theme = createTheme({
     },
   },
 });
-
-window.setTimeout(() => {
-  initSelectedGame();
-}, 300);
 
 function App() {
   const user = getUser();

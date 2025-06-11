@@ -13,6 +13,7 @@ import {
   SYSTEM_MODE_NAME,
   WARNING_CODE,
 } from "../../utils";
+import { PageLayout } from "../PageLayout";
 
 const buttonMapping = [
   {
@@ -49,7 +50,11 @@ export const ControlPage: React.FC = () => {
         data: { mode },
       },
       dispatch
-    );
+    ).then((res) => {
+      if (res.data.mode) {
+        setSystemMode(res.data.mode);
+      }
+    });
   };
 
   const handleAlarm = async (warningCode: WARNING_CODE) => {
@@ -65,38 +70,44 @@ export const ControlPage: React.FC = () => {
   };
 
   return (
-    <Box className="flex flex-col gap-4 justify-center items-center w-screen h-screen bg-(--color-secondary)">
-      <FormGroup className="text-(--color-primary)">
-        <FormControlLabel
-          control={
-            <Switch
-              onChange={(e) => {
-                setSystemMode(() => {
+    <PageLayout>
+      <Box className="flex flex-col gap-4 justify-center items-center w-full h-screen bg-(--color-secondary)">
+        
+        <Box>暑熱天氣警報系統</Box>
+
+        <FormGroup className="text-(--color-primary)">
+          <FormControlLabel
+            control={
+              <Switch
+                onChange={(e) => {
                   const targetMode = e.target.checked
                     ? SYSTEM_MODE.MANUAL
                     : SYSTEM_MODE.AUTO;
                   handleChangeSystemMode(targetMode);
                   return targetMode;
-                });
-              }}
-            />
-          }
-          label={SYSTEM_MODE_NAME[systemMode]}
-        />
-      </FormGroup>
+                }}
+              />
+            }
+            label={SYSTEM_MODE_NAME[systemMode]}
+          />
+        </FormGroup>
 
-      {buttonMapping.map(({ id, text, color }) => {
-        return (
-          <Button
-            className="w-[200px] h-[50px]"
-            variant={"contained"}
-            sx={{ background: color }}
-            onClick={() => handleAlarm(id)}
-          >
-            {text}
-          </Button>
-        );
-      })}
-    </Box>
+        {buttonMapping.map(({ id, text, color }) => {
+          const disabled = systemMode === SYSTEM_MODE.AUTO;
+          return (
+            <Button
+              key={id}
+              className="w-[200px] h-[50px]"
+              variant={"contained"}
+              sx={{ background: color }}
+              onClick={() => handleAlarm(id)}
+              disabled={disabled}
+            >
+              {text}
+            </Button>
+          );
+        })}
+      </Box>
+    </PageLayout>
   );
 };
