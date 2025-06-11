@@ -18,7 +18,7 @@ import { PageLayout } from "../PageLayout";
 const buttonMapping = [
   {
     id: WARNING_CODE.HSWW_AMBER_OUTDOOR,
-    text: "發出黃色戶外警報",
+    text: "發出黃色室内警報",
     color: "orange",
   },
   {
@@ -33,7 +33,27 @@ const buttonMapping = [
   },
   {
     id: WARNING_CODE.HSWW_CANCEL_OUTDOOR,
-    text: "取消警報",
+    text: "取消戶外警報",
+    color: "grey",
+  },
+  {
+    id: WARNING_CODE.HSWW_AMBER_INDOOR,
+    text: "發出黃色室内警報",
+    color: "orange",
+  },
+  {
+    id: WARNING_CODE.HSWW_RED_INDOOR,
+    text: "發出紅色室内警報",
+    color: "red",
+  },
+  {
+    id: WARNING_CODE.HSWW_BLACK_INDOOR,
+    text: "發出黑色室内警報",
+    color: "black",
+  },
+  {
+    id: WARNING_CODE.HSWW_CANCEL_INDOOR,
+    text: "取消室内警報",
     color: "grey",
   },
 ];
@@ -72,7 +92,6 @@ export const ControlPage: React.FC = () => {
   return (
     <PageLayout>
       <Box className="flex flex-col gap-4 justify-center items-center w-full h-screen bg-(--color-secondary)">
-        
         <Box>暑熱天氣警報系統</Box>
 
         <FormGroup className="text-(--color-primary)">
