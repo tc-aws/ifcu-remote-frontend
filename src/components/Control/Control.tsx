@@ -94,7 +94,7 @@ export const ControlPage: React.FC = () => {
 
   return (
     <PageLayout>
-      <Box className="flex flex-col gap-4 justify-center items-center w-full h-screen bg-(--color-secondary)">
+      <Box className="flex flex-col gap-4 justify-center items-center w-full h-[calc(100vh-6rem)] bg-(--color-secondary)">
         <Box className="text-2xl">暑熱天氣警報系統</Box>
 
         <FormGroup className="text-(--color-primary)">
