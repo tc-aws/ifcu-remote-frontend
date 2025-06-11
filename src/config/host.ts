@@ -1,2 +1,3 @@
-// export const backendServer = "http://localhost:3000";
-export const backendServer = "http://localhost:3002";
+export const backendServer = window.location.hostname.startsWith("localhost")
+  ? "http://localhost:3010"
+  : `${window.location.origin}/api`;
