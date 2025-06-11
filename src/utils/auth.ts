@@ -69,10 +69,6 @@ export const getUser = () => {
 
   let user = {
     username: "",
-    displayName: "",
-    email: "",
-    icon: "",
-    quote: "",
     role: USER_ROLE.GUEST,
   };
 

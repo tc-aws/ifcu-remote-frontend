@@ -3,7 +3,7 @@
 @theme {
   --breakpoint-md: 1090px;
   --color-primary: #749e47;
-  --color-secondary: #aaa;
+  --color-secondary: #f9f9f9;
   --color-warning: #ed6c02;
   --shadow-lite: 0 0 6px -4px #444;
   --shadow-selected: 0px 0px 2px 1px #0e7b92;

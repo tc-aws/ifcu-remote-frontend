@@ -1,18 +1,29 @@
-import { Box, Button } from "@mui/material";
-import { postReq2 } from "../../utils";
+import {
+  Box,
+  Button,
+  FormControlLabel,
+  FormGroup,
+  Switch,
+} from "@mui/material";
+import { useState } from "react";
 import { useDispatch } from "react-redux";
-import { WARNING_CODE } from "../../utils";
+import {
+  postReq2,
+  SYSTEM_MODE,
+  SYSTEM_MODE_NAME,
+  WARNING_CODE,
+} from "../../utils";
 
 export const ControlPage: React.FC = () => {
   const dispatch = useDispatch();
 
-  const handleSystemMode = async (warningCode: WARNING_CODE) => {
+  const [systemMode, setSystemMode] = useState(SYSTEM_MODE.AUTO);
+
+  const handleChangeSystemMode = async (mode: SYSTEM_MODE) => {
     await postReq2(
       {
         path: "/warning-system/change-mode",
-        data: {
-          mode,
-        },
+        data: { mode },
       },
       dispatch
     );
@@ -31,12 +42,31 @@ export const ControlPage: React.FC = () => {
   };
 
   return (
-    <Box className="flex flex-col gap-4 justify-center items-center w-screen h-screen">
+    <Box className="flex flex-col gap-4 justify-center items-center w-screen h-screen bg-(--color-secondary)">
+      <FormGroup>
+        <FormControlLabel
+          control={
+            <Switch
+              onChange={(e) => {
+                setSystemMode(() => {
+                  const targetMode = e.target.checked
+                    ? SYSTEM_MODE.MANUAL
+                    : SYSTEM_MODE.AUTO;
+                  handleChangeSystemMode(targetMode);
+                  return targetMode;
+                });
+              }}
+            />
+          }
+          label={SYSTEM_MODE_NAME[systemMode]}
+        />
+      </FormGroup>
+
       <Button
         sx={{ background: "orange" }}
         className="w-[200px] h-[50px]"
         variant={"contained"}
-        onClick={() => handleAlarm(WARNING_CODE.HSWW_AMBER)}
+        onClick={() => handleAlarm(WARNING_CODE.HSWW_AMBER_OUTDOOR)}
       >
         手動警報（黃色戶外）
       </Button>
@@ -44,7 +74,7 @@ export const ControlPage: React.FC = () => {
         sx={{ background: "red" }}
         className="w-[200px] h-[50px]"
         variant={"contained"}
-        onClick={() => handleAlarm(WARNING_CODE.HSWW_RED)}
+        onClick={() => handleAlarm(WARNING_CODE.HSWW_RED_OUTDOOR)}
       >
         手動警報（紅色戶外）
       </Button>
@@ -52,7 +82,7 @@ export const ControlPage: React.FC = () => {
         sx={{ background: "black" }}
         className="w-[200px] h-[50px]"
         variant={"contained"}
-        onClick={() => handleAlarm(WARNING_CODE.HSWW_BLACK)}
+        onClick={() => handleAlarm(WARNING_CODE.HSWW_BLACK_OUTDOOR)}
       >
         手動警報（黑色戶外）
       </Button>
@@ -60,7 +90,7 @@ export const ControlPage: React.FC = () => {
         sx={{ background: "grey" }}
         className="w-[200px] h-[50px]"
         variant={"contained"}
-        onClick={() => handleAlarm(WARNING_CODE.HSWW_CANCEL)}
+        onClick={() => handleAlarm(WARNING_CODE.HSWW_CANCEL_OUTDOOR)}
       >
         取消警報
       </Button>
