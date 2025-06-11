@@ -14,6 +14,29 @@ import {
   WARNING_CODE,
 } from "../../utils";
 
+const buttonMapping = [
+  {
+    id: WARNING_CODE.HSWW_AMBER_OUTDOOR,
+    text: "發出黃色戶外警報",
+    color: "orange",
+  },
+  {
+    id: WARNING_CODE.HSWW_RED_OUTDOOR,
+    text: "發出紅色戶外警報",
+    color: "red",
+  },
+  {
+    id: WARNING_CODE.HSWW_BLACK_OUTDOOR,
+    text: "發出黑色戶外警報",
+    color: "black",
+  },
+  {
+    id: WARNING_CODE.HSWW_CANCEL_OUTDOOR,
+    text: "取消警報",
+    color: "grey",
+  },
+];
+
 export const ControlPage: React.FC = () => {
   const dispatch = useDispatch();
 
@@ -43,7 +66,7 @@ export const ControlPage: React.FC = () => {
 
   return (
     <Box className="flex flex-col gap-4 justify-center items-center w-screen h-screen bg-(--color-secondary)">
-      <FormGroup>
+      <FormGroup className="text-(--color-primary)">
         <FormControlLabel
           control={
             <Switch
@@ -62,38 +85,18 @@ export const ControlPage: React.FC = () => {
         />
       </FormGroup>
 
-      <Button
-        sx={{ background: "orange" }}
-        className="w-[200px] h-[50px]"
-        variant={"contained"}
-        onClick={() => handleAlarm(WARNING_CODE.HSWW_AMBER_OUTDOOR)}
-      >
-        手動警報（黃色戶外）
-      </Button>
-      <Button
-        sx={{ background: "red" }}
-        className="w-[200px] h-[50px]"
-        variant={"contained"}
-        onClick={() => handleAlarm(WARNING_CODE.HSWW_RED_OUTDOOR)}
-      >
-        手動警報（紅色戶外）
-      </Button>
-      <Button
-        sx={{ background: "black" }}
-        className="w-[200px] h-[50px]"
-        variant={"contained"}
-        onClick={() => handleAlarm(WARNING_CODE.HSWW_BLACK_OUTDOOR)}
-      >
-        手動警報（黑色戶外）
-      </Button>
-      <Button
-        sx={{ background: "grey" }}
-        className="w-[200px] h-[50px]"
-        variant={"contained"}
-        onClick={() => handleAlarm(WARNING_CODE.HSWW_CANCEL_OUTDOOR)}
-      >
-        取消警報
-      </Button>
+      {buttonMapping.map(({ id, text, color }) => {
+        return (
+          <Button
+            className="w-[200px] h-[50px]"
+            variant={"contained"}
+            sx={{ background: color }}
+            onClick={() => handleAlarm(id)}
+          >
+            {text}
+          </Button>
+        );
+      })}
     </Box>
   );
 };
