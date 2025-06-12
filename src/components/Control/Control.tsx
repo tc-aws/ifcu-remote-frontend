@@ -123,6 +123,7 @@ export const ControlPage: React.FC = () => {
 
   useEffect(() => {
     getSystemMode();
+    handleCrawler();
 
     const interval = setInterval(() => {
       handleCrawler();
