@@ -1,6 +1,12 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
-import { CURRENT_LANG, HSWW_ICON, LANG, WARNING_LEVEL } from "../../utils";
+import {
+  CURRENT_LANG,
+  HSWW_COLOR_MAPPING,
+  HSWW_ICON_MAPPING,
+  LANG,
+  WARNING_LEVEL,
+} from "../../utils";
 
 export const Realtime: React.FC = () => {
   const [realtimeWarning, setRealtimeWarning] = useState(WARNING_LEVEL.CANCEL);
@@ -32,11 +38,15 @@ export const Realtime: React.FC = () => {
   }, []);
 
   return (
-    <div className="w-full flex flex-col justify-start items-center gap-4 bg-(--color-secondary) h-[400px] pt-24 sm:w-[400px] sm:h-[calc(100vh-6rem)]">
+    <div className="w-full flex flex-col justify-start items-center gap-4 bg-(--color-secondary) h-[400px] pt-24  sm:h-[calc(100vh-6rem)]">
       <div className="text-2xl">
         {LANG.CURRENT_SITUATION_TEXT[CURRENT_LANG]}
       </div>
-      <img className="w-[100px] h-[100px]" src={HSWW_ICON[realtimeWarning]} />
+      <img
+        className="w-[100px] h-[100px]"
+        src={HSWW_ICON_MAPPING[realtimeWarning]}
+      />
+      <div className="text-2xl">{HSWW_COLOR_MAPPING[realtimeWarning]}</div>
     </div>
   );
 };

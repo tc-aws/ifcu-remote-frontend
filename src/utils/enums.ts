@@ -1,3 +1,5 @@
+import { CURRENT_LANG, LANG } from "./lang";
+
 export enum SYSTEM_MODE {
   MANUAL = "MANUAL",
   AUTO = "AUTO",
@@ -37,9 +39,16 @@ export const SYSTEM_MODE_NAME = {
   [SYSTEM_MODE.MANUAL]: "手動模式",
 };
 
-export const HSWW_ICON = {
+export const HSWW_ICON_MAPPING = {
   [WARNING_LEVEL.AMBER]: "/images/amber.png",
   [WARNING_LEVEL.RED]: "/images/red.png",
   [WARNING_LEVEL.BLACK]: "/images/black.png",
   [WARNING_LEVEL.CANCEL]: "/images/cancel.png",
+};
+
+export const HSWW_COLOR_MAPPING = {
+  [WARNING_LEVEL.AMBER]: LANG.WARNING_COLOR.AMBER[CURRENT_LANG],
+  [WARNING_LEVEL.RED]: LANG.WARNING_COLOR.RED[CURRENT_LANG],
+  [WARNING_LEVEL.BLACK]: LANG.WARNING_COLOR.BLACK[CURRENT_LANG],
+  [WARNING_LEVEL.CANCEL]: LANG.WARNING_COLOR.CANCEL[CURRENT_LANG],
 };

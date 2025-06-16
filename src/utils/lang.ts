@@ -34,4 +34,10 @@ export const LANG = {
     ZH: "取消警報",
   },
   CURRENT_SITUATION_TEXT: { EN: "", ZH: "目前暑熱天氣警報" },
+  WARNING_COLOR: {
+    AMBER: { EN: "", ZH: "黃" },
+    RED: { EN: "", ZH: "紅" },
+    BLACK: { EN: "", ZH: "黑" },
+    CANCEL: { EN: "", ZH: "取消" },
+  },
 };
