@@ -4,6 +4,7 @@ export const Header: React.FC = () => {
   const [lang, setLang] = useState(sessionStorage.getItem("LANGUAGE"));
 
   const handleSetLang = (lang: LANG_ENUM) => {
+    if (lang === LANG_ENUM.ZH_S) return;
     setLang(lang);
     sessionStorage.setItem("LANGUAGE", lang);
     window.location.reload();
@@ -22,7 +23,9 @@ export const Header: React.FC = () => {
               }}
               className="cursor-pointer"
             >
-              {e == lang ? (
+              {e == LANG_ENUM.ZH_S ? (
+                <div className="cursor-not-allowed text-[#aaa]">{LANG_OBJ.LANG[e]}</div>
+              ) : e == lang ? (
                 <b className="underline">{LANG_OBJ.LANG[e]}</b>
               ) : (
                 <div>{LANG_OBJ.LANG[e]}</div>
