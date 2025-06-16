@@ -10,6 +10,11 @@ export const LANG_OBJ = {
     ZH_S: "簡",
     ZH_T: "繁",
   },
+  SYSTEM_TITLE: {
+    EN: "",
+    ZH_S: "",
+    ZH_T: "暑熱天氣警報系統",
+  },
   HSWW_AMBER_OUTDOOR: {
     EN: "",
     ZH_S: "",

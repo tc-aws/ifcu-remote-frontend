@@ -14,7 +14,7 @@ import {
   postReq2,
   SYSTEM_MODE,
   SYSTEM_MODE_NAME,
-  WARNING_CODE
+  WARNING_CODE,
 } from "../../utils";
 
 const buttonMapping = [
@@ -139,7 +139,7 @@ export const Toggle: React.FC = () => {
     <Box className="flex flex-col gap-4 justify-start items-center w-full bg-(--color-secondary) px-4 pt-24 sm:h-[calc(100vh-6rem)]">
       {systemMode && (
         <>
-          <Box className="text-2xl">暑熱天氣警報系統</Box>
+          <Box className="text-2xl">{LANG(LANG_OBJ.SYSTEM_TITLE)}</Box>
           <FormGroup className="text-(--color-primary)">
             <FormControlLabel
               control={
