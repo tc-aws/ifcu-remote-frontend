@@ -18,6 +18,7 @@ export const Header: React.FC = () => {
               onClick={() => {
                 handleSetLang(e);
               }}
+              className="cursor-pointer"
             >
               {e == lang ? <b className="underline">{e}</b> : <div>{e}</div>}
             </div>
