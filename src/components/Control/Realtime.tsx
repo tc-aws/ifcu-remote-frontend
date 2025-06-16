@@ -1,10 +1,10 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
 import {
-  CURRENT_LANG,
   HSWW_COLOR_MAPPING,
   HSWW_ICON_MAPPING,
   LANG,
+  LANG_OBJ,
   WARNING_LEVEL,
 } from "../../utils";
 
@@ -39,9 +39,7 @@ export const Realtime: React.FC = () => {
 
   return (
     <div className="w-full flex flex-col justify-start items-center gap-4 bg-(--color-secondary) h-[400px] pt-24  sm:h-[calc(100vh-6rem)]">
-      <div className="text-2xl">
-        {LANG.CURRENT_SITUATION_TEXT[CURRENT_LANG]}
-      </div>
+      <div className="text-2xl">{LANG(LANG_OBJ.CURRENT_SITUATION_TEXT)}</div>
       <img
         className="w-[100px] h-[100px]"
         src={HSWW_ICON_MAPPING[realtimeWarning]}

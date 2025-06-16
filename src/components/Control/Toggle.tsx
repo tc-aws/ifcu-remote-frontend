@@ -9,56 +9,56 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 import {
-  CURRENT_LANG,
   LANG,
+  LANG_OBJ,
   postReq2,
   SYSTEM_MODE,
   SYSTEM_MODE_NAME,
-  WARNING_CODE,
+  WARNING_CODE
 } from "../../utils";
 
 const buttonMapping = [
   [
     {
       id: WARNING_CODE.HSWW_AMBER_OUTDOOR,
-      text: LANG.HSWW_AMBER_OUTDOOR[CURRENT_LANG],
+      text: LANG(LANG_OBJ.HSWW_AMBER_OUTDOOR),
       color: "orange",
     },
     {
       id: WARNING_CODE.HSWW_RED_OUTDOOR,
-      text: LANG.HSWW_RED_OUTDOOR[CURRENT_LANG],
+      text: LANG(LANG_OBJ.HSWW_RED_OUTDOOR),
       color: "red",
     },
     {
       id: WARNING_CODE.HSWW_BLACK_OUTDOOR,
-      text: LANG.HSWW_BLACK_OUTDOOR[CURRENT_LANG],
+      text: LANG(LANG_OBJ.HSWW_BLACK_OUTDOOR),
       color: "black",
     },
     {
       id: WARNING_CODE.HSWW_CANCEL_OUTDOOR,
-      text: LANG.HSWW_CANCEL_OUTDOOR[CURRENT_LANG],
+      text: LANG(LANG_OBJ.HSWW_CANCEL_OUTDOOR),
       color: "grey",
     },
   ],
   [
     {
       id: WARNING_CODE.HSWW_AMBER_INDOOR,
-      text: LANG.HSWW_AMBER_INDOOR[CURRENT_LANG],
+      text: LANG(LANG_OBJ.HSWW_AMBER_INDOOR),
       color: "orange",
     },
     {
       id: WARNING_CODE.HSWW_RED_INDOOR,
-      text: LANG.HSWW_RED_INDOOR[CURRENT_LANG],
+      text: LANG(LANG_OBJ.HSWW_RED_INDOOR),
       color: "red",
     },
     {
       id: WARNING_CODE.HSWW_BLACK_INDOOR,
-      text: LANG.HSWW_BLACK_INDOOR[CURRENT_LANG],
+      text: LANG(LANG_OBJ.HSWW_BLACK_INDOOR),
       color: "black",
     },
     {
       id: WARNING_CODE.HSWW_CANCEL_INDOOR,
-      text: LANG.HSWW_CANCEL_INDOOR[CURRENT_LANG],
+      text: LANG(LANG_OBJ.HSWW_CANCEL_INDOOR),
       color: "grey",
     },
   ],

@@ -1,6 +1,6 @@
 export const CURRENT_LANG = "ZH_T";
 
-export const LANG = {
+export const LANG_OBJ = {
   LANG: {
     EN: "EN",
     ZH_S: "簡",
@@ -65,4 +65,8 @@ export const LANG = {
     BLACK: { EN: "", ZH_S: "", ZH_T: "黑" },
     CANCEL: { EN: "", ZH_S: "", ZH_T: "取消" },
   },
+};
+
+export const LANG = (langObj: object) => {
+  return (langObj as any)[CURRENT_LANG];
 };
