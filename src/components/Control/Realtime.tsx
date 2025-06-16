@@ -11,7 +11,8 @@ export const Realtime: React.FC = () => {
       url: "https://data.weather.gov.hk/weatherAPI/opendata/hsww.php?lang=en",
     }).then((res) => {
       if (!res || !res.data || !res.data.warningLevel) {
-        setRealtimeWarning(WARNING_LEVEL.CANCEL);
+        // setRealtimeWarning(WARNING_LEVEL.CANCEL);
+        setRealtimeWarning(WARNING_LEVEL.AMBER);
       } else {
         setRealtimeWarning(res.data.warningLevel);
       }
@@ -31,7 +32,7 @@ export const Realtime: React.FC = () => {
   }, []);
 
   return (
-    <div className="w-[400px] flex flex-col justify-start items-center gap-4 bg-(--color-secondary) pt-24">
+    <div className="w-full flex flex-col justify-start items-center gap-4 bg-(--color-secondary) h-[400px] pt-24 sm:w-[400px] sm:h-[calc(100vh-6rem)]">
       <div className="text-2xl">
         {LANG.CURRENT_SITUATION_TEXT[CURRENT_LANG]}
       </div>

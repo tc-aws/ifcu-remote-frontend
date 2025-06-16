@@ -136,7 +136,7 @@ export const Toggle: React.FC = () => {
   }, []);
 
   return (
-    <Box className="flex flex-col gap-4 justify-start items-center w-full h-[calc(100vh-6rem)] bg-(--color-secondary) pt-24">
+    <Box className="flex flex-col gap-4 justify-start items-center w-full bg-(--color-secondary) px-4 pt-24 sm:h-[calc(100vh-6rem)]">
       {systemMode && (
         <>
           <Box className="text-2xl">暑熱天氣警報系統</Box>
@@ -157,16 +157,16 @@ export const Toggle: React.FC = () => {
               label={SYSTEM_MODE_NAME[systemMode]}
             />
           </FormGroup>
-          <Box className="flex gap-4">
+          <Box className="w-full flex gap-4">
             {buttonMapping.map((list, key) => {
               return (
-                <Box key={key} className="flex flex-col gap-4">
+                <Box key={key} className="w-full flex flex-col gap-4">
                   {list.map(({ id, text, color }) => {
                     const disabled = systemMode === SYSTEM_MODE.AUTO;
                     return (
                       <Button
                         key={id}
-                        className="w-[200px] h-[50px]"
+                        className="w-full h-[50px]"
                         variant={"contained"}
                         sx={{ background: color }}
                         onClick={() => handleAlarm(id)}
