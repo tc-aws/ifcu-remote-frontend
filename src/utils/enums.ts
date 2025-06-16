@@ -46,3 +46,14 @@ export const SYSTEM_MODE_NAME = {
   [SYSTEM_MODE.AUTO]: "自動模式",
   [SYSTEM_MODE.MANUAL]: "手動模式",
 };
+
+export const HSWW_ICON = {
+  [WARNING_CODE.HSWW_AMBER_INDOOR]: "/images/amber.png",
+  [WARNING_CODE.HSWW_RED_INDOOR]: "/images/red.png",
+  [WARNING_CODE.HSWW_BLACK_INDOOR]: "/images/black.png",
+  [WARNING_CODE.HSWW_CANCEL_INDOOR]: "/images/cancel.png",
+  [WARNING_CODE.HSWW_AMBER_OUTDOOR]: "/images/amber.png",
+  [WARNING_CODE.HSWW_RED_OUTDOOR]: "/images/red.png",
+  [WARNING_CODE.HSWW_BLACK_OUTDOOR]: "/images/black.png",
+  [WARNING_CODE.HSWW_CANCEL_OUTDOOR]: "/images/cancel.png",
+};

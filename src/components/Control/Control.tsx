@@ -3,54 +3,7 @@ import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 import { postReq2, SYSTEM_MODE, WARNING_CODE } from "../../utils";
 import { PageLayout } from "../PageLayout";
-import { Toggle } from "./Toggle";
-
-const buttonMapping = [
-  [
-    {
-      id: WARNING_CODE.HSWW_AMBER_OUTDOOR,
-      text: "發出黃色警報 (戶外)",
-      color: "orange",
-    },
-    {
-      id: WARNING_CODE.HSWW_RED_OUTDOOR,
-      text: "發出紅色警報 (戶外)",
-      color: "red",
-    },
-    {
-      id: WARNING_CODE.HSWW_BLACK_OUTDOOR,
-      text: "發出黑色警報 (戶外)",
-      color: "black",
-    },
-    {
-      id: WARNING_CODE.HSWW_CANCEL_OUTDOOR,
-      text: "取消警報",
-      color: "grey",
-    },
-  ],
-  [
-    {
-      id: WARNING_CODE.HSWW_AMBER_INDOOR,
-      text: "發出黃色警報 (室内)",
-      color: "orange",
-    },
-    {
-      id: WARNING_CODE.HSWW_RED_INDOOR,
-      text: "發出紅色警報 (室内)",
-      color: "red",
-    },
-    {
-      id: WARNING_CODE.HSWW_BLACK_INDOOR,
-      text: "發出黑色警報 (室内)",
-      color: "black",
-    },
-    {
-      id: WARNING_CODE.HSWW_CANCEL_INDOOR,
-      text: "取消警報",
-      color: "grey",
-    },
-  ],
-];
+import { Realtime, Toggle } from ".";
 
 export const ControlPage: React.FC = () => {
   const dispatch = useDispatch();
@@ -125,7 +78,10 @@ export const ControlPage: React.FC = () => {
 
   return (
     <PageLayout>
-      <Toggle />
+      <div className="flex justify-between">
+        <Toggle />
+        <Realtime />
+      </div>
     </PageLayout>
   );
 };

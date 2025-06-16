@@ -9,55 +9,56 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 import {
+  CURRENT_LANG,
+  LANG,
   postReq2,
   SYSTEM_MODE,
   SYSTEM_MODE_NAME,
   WARNING_CODE,
 } from "../../utils";
-import { PageLayout } from "../PageLayout";
 
 const buttonMapping = [
   [
     {
       id: WARNING_CODE.HSWW_AMBER_OUTDOOR,
-      text: "發出黃色警報 (戶外)",
+      text: LANG.HSWW_AMBER_OUTDOOR[CURRENT_LANG],
       color: "orange",
     },
     {
       id: WARNING_CODE.HSWW_RED_OUTDOOR,
-      text: "發出紅色警報 (戶外)",
+      text: LANG.HSWW_RED_OUTDOOR[CURRENT_LANG],
       color: "red",
     },
     {
       id: WARNING_CODE.HSWW_BLACK_OUTDOOR,
-      text: "發出黑色警報 (戶外)",
+      text: LANG.HSWW_BLACK_OUTDOOR[CURRENT_LANG],
       color: "black",
     },
     {
       id: WARNING_CODE.HSWW_CANCEL_OUTDOOR,
-      text: "取消警報",
+      text: LANG.HSWW_CANCEL_OUTDOOR[CURRENT_LANG],
       color: "grey",
     },
   ],
   [
     {
       id: WARNING_CODE.HSWW_AMBER_INDOOR,
-      text: "發出黃色警報 (室内)",
+      text: LANG.HSWW_AMBER_INDOOR[CURRENT_LANG],
       color: "orange",
     },
     {
       id: WARNING_CODE.HSWW_RED_INDOOR,
-      text: "發出紅色警報 (室内)",
+      text: LANG.HSWW_RED_INDOOR[CURRENT_LANG],
       color: "red",
     },
     {
       id: WARNING_CODE.HSWW_BLACK_INDOOR,
-      text: "發出黑色警報 (室内)",
+      text: LANG.HSWW_BLACK_INDOOR[CURRENT_LANG],
       color: "black",
     },
     {
       id: WARNING_CODE.HSWW_CANCEL_INDOOR,
-      text: "取消警報",
+      text: LANG.HSWW_CANCEL_INDOOR[CURRENT_LANG],
       color: "grey",
     },
   ],
@@ -135,7 +136,7 @@ export const Toggle: React.FC = () => {
   }, []);
 
   return (
-    <Box className="flex flex-col gap-4 justify-center items-center w-full h-[calc(100vh-6rem)] bg-(--color-secondary)">
+    <Box className="flex flex-col gap-4 justify-start items-center w-full h-[calc(100vh-6rem)] bg-(--color-secondary) pt-24">
       {systemMode && (
         <>
           <Box className="text-2xl">暑熱天氣警報系統</Box>
