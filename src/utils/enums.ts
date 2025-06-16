@@ -7,6 +7,7 @@ export enum WARNING_LEVEL {
   AMBER = "AMBER",
   RED = "RED",
   BLACK = "BLACK",
+  CANCEL = "CANCEL",
 }
 
 export enum ACTION_CODE {
@@ -26,17 +27,6 @@ export enum WARNING_CODE {
   HSWW_CANCEL_INDOOR = "HSWW_CANCEL_INDOOR",
 }
 
-export const DO_MAPPING = {
-  [WARNING_CODE.HSWW_AMBER_OUTDOOR]: "10000000",
-  [WARNING_CODE.HSWW_RED_OUTDOOR]: "01000000",
-  [WARNING_CODE.HSWW_BLACK_OUTDOOR]: "00100000",
-  [WARNING_CODE.HSWW_CANCEL_OUTDOOR]: "00010000",
-  [WARNING_CODE.HSWW_AMBER_INDOOR]: "00001000",
-  [WARNING_CODE.HSWW_RED_INDOOR]: "00000100",
-  [WARNING_CODE.HSWW_BLACK_INDOOR]: "00000010",
-  [WARNING_CODE.HSWW_CANCEL_INDOOR]: "00000001",
-};
-
 export enum WARNING_STATUS {
   ISSUE = "ISSUE",
   CANCEL = "CANCEL",
@@ -48,12 +38,8 @@ export const SYSTEM_MODE_NAME = {
 };
 
 export const HSWW_ICON = {
-  [WARNING_CODE.HSWW_AMBER_INDOOR]: "/images/amber.png",
-  [WARNING_CODE.HSWW_RED_INDOOR]: "/images/red.png",
-  [WARNING_CODE.HSWW_BLACK_INDOOR]: "/images/black.png",
-  [WARNING_CODE.HSWW_CANCEL_INDOOR]: "/images/cancel.png",
-  [WARNING_CODE.HSWW_AMBER_OUTDOOR]: "/images/amber.png",
-  [WARNING_CODE.HSWW_RED_OUTDOOR]: "/images/red.png",
-  [WARNING_CODE.HSWW_BLACK_OUTDOOR]: "/images/black.png",
-  [WARNING_CODE.HSWW_CANCEL_OUTDOOR]: "/images/cancel.png",
+  [WARNING_LEVEL.AMBER]: "/images/amber.png",
+  [WARNING_LEVEL.RED]: "/images/red.png",
+  [WARNING_LEVEL.BLACK]: "/images/black.png",
+  [WARNING_LEVEL.CANCEL]: "/images/cancel.png",
 };

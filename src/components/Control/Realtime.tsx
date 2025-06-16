@@ -1,10 +1,34 @@
-import { useState } from "react";
-import { CURRENT_LANG, HSWW_ICON, LANG, WARNING_CODE } from "../../utils";
+import axios from "axios";
+import { useEffect, useState } from "react";
+import { CURRENT_LANG, HSWW_ICON, LANG, WARNING_LEVEL } from "../../utils";
 
 export const Realtime: React.FC = () => {
-  const [realtimeWarning, setRealtimeWarning] = useState(
-    WARNING_CODE.HSWW_AMBER_INDOOR
-  );
+  const [realtimeWarning, setRealtimeWarning] = useState(WARNING_LEVEL.CANCEL);
+
+  const handleCrawler = async () => {
+    await axios({
+      method: "GET",
+      url: "https://data.weather.gov.hk/weatherAPI/opendata/hsww.php?lang=en",
+    }).then((res) => {
+      if (!res || !res.data || !res.data.warningLevel) {
+        setRealtimeWarning(WARNING_LEVEL.CANCEL);
+      } else {
+        setRealtimeWarning(res.data.warningLevel);
+      }
+    });
+  };
+
+  useEffect(() => {
+    handleCrawler();
+
+    const interval = setInterval(() => {
+      handleCrawler();
+    }, 10 * 1000);
+
+    return () => {
+      clearInterval(interval);
+    };
+  }, []);
 
   return (
     <div className="w-[400px] flex flex-col justify-start items-center gap-4 bg-(--color-secondary) pt-24">
