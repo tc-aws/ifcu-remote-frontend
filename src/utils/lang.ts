@@ -83,6 +83,7 @@ const initLanguage = () => {
   if (!Object.values(LANG_ENUM).includes(lang)) {
     sessionStorage.setItem("LANGUAGE", LANG_ENUM.ZH_T);
     CURRENT_LANG = LANG_ENUM.ZH_T;
+    window.location.reload();
   }
   CURRENT_LANG = lang;
 };

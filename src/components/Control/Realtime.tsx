@@ -17,8 +17,8 @@ export const Realtime: React.FC = () => {
       url: "https://data.weather.gov.hk/weatherAPI/opendata/hsww.php?lang=en",
     }).then((res) => {
       if (!res || !res.data || !res.data.warningLevel) {
-        // setRealtimeWarning(WARNING_LEVEL.CANCEL);
-        setRealtimeWarning(WARNING_LEVEL.AMBER);
+        setRealtimeWarning(WARNING_LEVEL.CANCEL);
+        // setRealtimeWarning(WARNING_LEVEL.AMBER);
       } else {
         setRealtimeWarning(res.data.warningLevel);
       }
