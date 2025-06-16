@@ -11,68 +11,68 @@ export const LANG_OBJ = {
     ZH_T: "繁",
   },
   SYSTEM_TITLE: {
-    EN: "",
+    EN: "HSWW SYSTEM",
     ZH_S: "",
     ZH_T: "暑熱天氣警報系統",
   },
   HSWW_AMBER_OUTDOOR: {
-    EN: "",
+    EN: "ISSUE AMBER WARNING (OUTDOOR)",
     ZH_S: "",
     ZH_T: "發出黃色警報 (戶外)",
   },
   HSWW_RED_OUTDOOR: {
-    EN: "",
+    EN: "ISSUE RED WARNING (OUTDOOR)",
     ZH_S: "",
     ZH_T: "發出紅色警報 (戶外)",
   },
   HSWW_BLACK_OUTDOOR: {
-    EN: "",
+    EN: "ISSUE BLACK WARNING (OUTDOOR)",
     ZH_S: "",
     ZH_T: "發出黑色警報 (戶外)",
   },
   HSWW_CANCEL_OUTDOOR: {
-    EN: "",
+    EN: "CANCEL WARNING",
     ZH_S: "",
     ZH_T: "取消警報",
   },
   HSWW_AMBER_INDOOR: {
-    EN: "",
+    EN: "ISSUE AMBER WARNING (INDOOR)",
     ZH_S: "",
     ZH_T: "發出黃色警報 (室内)",
   },
   HSWW_RED_INDOOR: {
-    EN: "",
+    EN: "ISSUE RED WARNING (INDOOR)",
     ZH_S: "",
     ZH_T: "發出紅色警報 (室内)",
   },
   HSWW_BLACK_INDOOR: {
-    EN: "",
+    EN: "ISSUE BLACK WARNING (INDOOR)",
     ZH_S: "",
     ZH_T: "發出黑色警報 (室内)",
   },
   HSWW_CANCEL_INDOOR: {
-    EN: "",
+    EN: "CANCEL WARNING",
     ZH_S: "",
     ZH_T: "取消警報",
   },
   SYSTEM_MODE: {
     AUTO: {
-      EN: "",
+      EN: "AUTO MODE",
       ZH_S: "",
       ZH_T: "自動模式",
     },
     MANUAL: {
-      EN: "",
+      EN: "MANUAL MODE",
       ZH_S: "",
       ZH_T: "手動模式",
     },
   },
   CURRENT_SITUATION_TEXT: { EN: "", ZH_S: "", ZH_T: "目前暑熱天氣警報" },
   WARNING_COLOR: {
-    AMBER: { EN: "", ZH_S: "", ZH_T: "黃" },
-    RED: { EN: "", ZH_S: "", ZH_T: "紅" },
-    BLACK: { EN: "", ZH_S: "", ZH_T: "黑" },
-    CANCEL: { EN: "", ZH_S: "", ZH_T: "取消" },
+    AMBER: { EN: "AMBER", ZH_S: "", ZH_T: "黃" },
+    RED: { EN: "RED", ZH_S: "", ZH_T: "紅" },
+    BLACK: { EN: "BLACK", ZH_S: "", ZH_T: "黑" },
+    CANCEL: { EN: "CANCEL", ZH_S: "", ZH_T: "取消" },
   },
 };
 
