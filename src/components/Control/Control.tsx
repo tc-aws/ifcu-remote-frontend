@@ -1,20 +1,9 @@
-import {
-  Box,
-  Button,
-  FormControlLabel,
-  FormGroup,
-  Switch,
-} from "@mui/material";
 import axios from "axios";
 import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
-import {
-  postReq2,
-  SYSTEM_MODE,
-  SYSTEM_MODE_NAME,
-  WARNING_CODE,
-} from "../../utils";
+import { postReq2, SYSTEM_MODE, WARNING_CODE } from "../../utils";
 import { PageLayout } from "../PageLayout";
+import { Toggle } from "./Toggle";
 
 const buttonMapping = [
   [
@@ -136,53 +125,7 @@ export const ControlPage: React.FC = () => {
 
   return (
     <PageLayout>
-      <Box className="flex flex-col gap-4 justify-center items-center w-full h-[calc(100vh-6rem)] bg-(--color-secondary)">
-        {systemMode && (
-          <>
-            <Box className="text-2xl">暑熱天氣警報系統</Box>
-            <FormGroup className="text-(--color-primary)">
-              <FormControlLabel
-                control={
-                  <Switch
-                    checked={systemMode === SYSTEM_MODE.MANUAL}
-                    onChange={(e) => {
-                      const targetMode = e.target.checked
-                        ? SYSTEM_MODE.MANUAL
-                        : SYSTEM_MODE.AUTO;
-                      handleChangeSystemMode(targetMode);
-                      return targetMode;
-                    }}
-                  />
-                }
-                label={SYSTEM_MODE_NAME[systemMode]}
-              />
-            </FormGroup>
-            <Box className="flex gap-4">
-              {buttonMapping.map((list, key) => {
-                return (
-                  <Box key={key} className="flex flex-col gap-4">
-                    {list.map(({ id, text, color }) => {
-                      const disabled = systemMode === SYSTEM_MODE.AUTO;
-                      return (
-                        <Button
-                          key={id}
-                          className="w-[200px] h-[50px]"
-                          variant={"contained"}
-                          sx={{ background: color }}
-                          onClick={() => handleAlarm(id)}
-                          disabled={disabled}
-                        >
-                          {text}
-                        </Button>
-                      );
-                    })}
-                  </Box>
-                );
-              })}
-            </Box>
-          </>
-        )}
-      </Box>
+      <Toggle />
     </PageLayout>
   );
 };

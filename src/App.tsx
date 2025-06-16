@@ -33,6 +33,11 @@ function App() {
       element: <ControlPage />,
       allowed: [USER_ROLE.GUEST],
     },
+    {
+      path: "/admin/debug",
+      element: <ControlPage />,
+      allowed: [USER_ROLE.GUEST],
+    },
   ];
 
   const routes = ROUTES_CONFIG.map((e, key) => {
