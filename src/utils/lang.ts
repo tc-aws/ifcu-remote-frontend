@@ -1,4 +1,8 @@
-export const CURRENT_LANG = "ZH_T";
+export enum LANG_ENUM {
+  EN = "EN",
+  ZH_S = "ZH_S",
+  ZH_T = "ZH_T",
+}
 
 export const LANG_OBJ = {
   LANG: {
@@ -66,6 +70,19 @@ export const LANG_OBJ = {
     CANCEL: { EN: "", ZH_S: "", ZH_T: "取消" },
   },
 };
+
+let CURRENT_LANG = LANG_ENUM.ZH_T;
+
+const initLanguage = () => {
+  const lang = sessionStorage.getItem("LANGUAGE") as LANG_ENUM;
+  if (!Object.values(LANG_ENUM).includes(lang)) {
+    sessionStorage.setItem("LANGUAGE", LANG_ENUM.ZH_T);
+    CURRENT_LANG = LANG_ENUM.ZH_T;
+  }
+  CURRENT_LANG = lang;
+};
+
+initLanguage();
 
 export const LANG = (langObj: object) => {
   return (langObj as any)[CURRENT_LANG];
