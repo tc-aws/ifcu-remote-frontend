@@ -1,4 +1,3 @@
+export * from "./DemoPhoto";
+export * from "./Statistics";
 export * from "./Control";
-export * from "./Realtime";
-export * from "./Toggle";
-

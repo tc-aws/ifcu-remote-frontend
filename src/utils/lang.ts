@@ -1,78 +1,130 @@
 export enum LANG_ENUM {
   EN = "EN",
-  ZH_S = "ZH_S",
+  JP = "JP",
   ZH_T = "ZH_T",
 }
 
 export const LANG_OBJ = {
   LANG: {
     EN: "EN",
-    ZH_S: "簡",
+    JP: "日",
     ZH_T: "繁",
   },
-  SYSTEM_TITLE: {
-    EN: "HSWW SYSTEM",
-    ZH_S: "",
-    ZH_T: "暑熱天氣警報系統",
+  TITLE: {
+    EN: "Charging Station loT Temperature and Current Monitoring & Control System",
+    JP: "充電ステーションIoT温度および電流監視システム",
+    ZH_T: "充電站loT溫度及電流監控系統",
+    // EN: "Electrical Hand Tools Charging Station loT Temperature and Current Monitoring & Control System",
+    // JP: "ポータブル電動工具充電ステーション IoT 温度および電流監視システム",
+    // ZH_T: "手提電工具充電站loT溫度及電流監控系統",
   },
-  HSWW_AMBER_OUTDOOR: {
-    EN: "ISSUE AMBER WARNING (OUTDOOR)",
-    ZH_S: "",
-    ZH_T: "發出黃色警報 (戶外)",
-  },
-  HSWW_RED_OUTDOOR: {
-    EN: "ISSUE RED WARNING (OUTDOOR)",
-    ZH_S: "",
-    ZH_T: "發出紅色警報 (戶外)",
-  },
-  HSWW_BLACK_OUTDOOR: {
-    EN: "ISSUE BLACK WARNING (OUTDOOR)",
-    ZH_S: "",
-    ZH_T: "發出黑色警報 (戶外)",
-  },
-  HSWW_CANCEL_OUTDOOR: {
-    EN: "CANCEL WARNING",
-    ZH_S: "",
-    ZH_T: "取消警報",
-  },
-  HSWW_AMBER_INDOOR: {
-    EN: "ISSUE AMBER WARNING (INDOOR)",
-    ZH_S: "",
-    ZH_T: "發出黃色警報 (室内)",
-  },
-  HSWW_RED_INDOOR: {
-    EN: "ISSUE RED WARNING (INDOOR)",
-    ZH_S: "",
-    ZH_T: "發出紅色警報 (室内)",
-  },
-  HSWW_BLACK_INDOOR: {
-    EN: "ISSUE BLACK WARNING (INDOOR)",
-    ZH_S: "",
-    ZH_T: "發出黑色警報 (室内)",
-  },
-  HSWW_CANCEL_INDOOR: {
-    EN: "CANCEL WARNING",
-    ZH_S: "",
-    ZH_T: "取消警報",
-  },
-  SYSTEM_MODE: {
-    AUTO: {
-      EN: "AUTO MODE",
-      ZH_S: "",
-      ZH_T: "自動模式",
+  GAUGE: {
+    AMBIENT_TEMP: {
+      EN: "Ambient Temp.",
+      JP: "周囲温度",
+      ZH_T: "環境温度",
     },
-    MANUAL: {
-      EN: "MANUAL MODE",
-      ZH_S: "",
-      ZH_T: "手動模式",
+    STATION_TEMP: {
+      EN: "Charging Station Temp.",
+      JP: "充電ステーションの温度",
+      ZH_T: "充電站温度",
+    },
+    CURRENT: {
+      EN: "Electricity Current",
+      JP: "充電ステーションの電流",
+      ZH_T: "充電站電流",
+    },
+    TEMP_MONITOR: {
+      EN: "Temperature",
+      JP: "温度監視",
+      ZH_T: "温度監測",
+    },
+    CHART_LABEL: {
+      AMBIENT: {
+        EN: "Ambient Temp.",
+        JP: "周囲温度",
+        ZH_T: "環境温度",
+      },
+      STATION: {
+        EN: "Charging Station Temp.",
+        JP: "充電ステーションの温度",
+        ZH_T: "充電站温度",
+      },
+    },
+    CURRENT_MONITOR: {
+      EN: "Current",
+      JP: "電流監視",
+      ZH_T: "電流監測",
     },
   },
-  CURRENT_SITUATION_TEXT: { EN: "", ZH_S: "", ZH_T: "目前暑熱天氣警報" },
-  WARNING_COLOR: {
-    AMBER: { EN: "AMBER", ZH_S: "", ZH_T: "黃" },
-    RED: { EN: "RED", ZH_S: "", ZH_T: "紅" },
-    BLACK: { EN: "BLACK", ZH_S: "", ZH_T: "黑" },
-    CANCEL: { EN: "CANCEL", ZH_S: "", ZH_T: "取消" },
+  CHARGING: {
+    ON: {
+      EN: "Power Charging",
+      JP: "充電",
+      ZH_T: "充電中",
+    },
+    OFF: {
+      EN: "Charging Stopped",
+      JP: "充電を停止",
+      ZH_T: "停止充電",
+    },
+    MODE: {
+      TITLE: {
+        EN: "Mode",
+        JP: "作業モード",
+        ZH_T: "工作模式",
+      },
+      RUNNING: {
+        EN: "Running",
+        JP: "ランニング",
+        ZH_T: "運作中",
+      },
+      STOPPED: {
+        EN: "Stopped",
+        JP: "停止",
+        ZH_T: "停止",
+      },
+      BYPASS: {
+        EN: "Maintenance",
+        JP: "メンテナンス",
+        ZH_T: "維護",
+      },
+      SIMUATION: {
+        EN: "Simulation",
+        JP: "シミュレーション",
+        ZH_T: "模擬",
+      },
+    },
+    SIMUATION_MODE: {
+      EN: "Simulation Mode",
+      JP: "シミュレーションモード",
+      ZH_T: "模擬模式",
+      ON: {
+        EN: "Enabled",
+        JP: "有効",
+        ZH_T: "開啓",
+      },
+      OFF: {
+        EN: "Disabled",
+        JP: "無効",
+        ZH_T: "關閉",
+      },
+    },
+    THRESHOLD: {
+      EN: "Threshold",
+      JP: "臨界温度/電流",
+      ZH_T: "臨界溫度/電流",
+      TEMP: {
+        EN: "Threshold Temp.",
+        JP: "臨界温度",
+        ZH_T: "臨界溫度",
+      },
+      CURRENT: {
+        EN: "Threshold Current",
+        JP: "臨界電流",
+        ZH_T: "臨界電流",
+      },
+    },
   },
 };
 

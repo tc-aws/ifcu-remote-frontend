@@ -8,4 +8,8 @@ export default defineConfig({
     port: 80,
     // host: true,
   },
+  // server: {
+  //   port: 3011,
+  //   host: true,
+  // },
 });

@@ -1,18 +1,27 @@
 import React, { useState } from "react";
-import { LANG_ENUM, LANG_OBJ } from "../../utils";
+import { useDispatch } from "react-redux";
+import { setPageLoading } from "../../state/pageLoadingSlice";
+import { LANG_ENUM, LANG_OBJ, sleep } from "../../utils";
+import { SystemTitle } from "../Title";
+
 export const Header: React.FC = () => {
+  const dispatch = useDispatch();
   const [lang, setLang] = useState(sessionStorage.getItem("LANGUAGE"));
 
-  const handleSetLang = (lang: LANG_ENUM) => {
-    if (lang === LANG_ENUM.ZH_S) return;
-    setLang(lang);
+  const handleSetLang = async (lang: LANG_ENUM) => {
+    dispatch(setPageLoading(true));
+    await sleep(1000);
     sessionStorage.setItem("LANGUAGE", lang);
+    setLang(lang);
     window.location.reload();
   };
 
   return (
-    <div className="flex justify-between items-center py-4 px-4 w-full h-24 bg-(--color-secondary)">
+    <div className="flex justify-between items-center py-4 px-4 sm:px-24 w-full h-24 sm:h-32 bg-(--color-secondary)">
       <img className="h-full object-contain" src="/images/logo.png" />
+      <div className="w-full hidden sm:block">
+        <SystemTitle />
+      </div>
       <div className="flex gap-2">
         {Object.values(LANG_ENUM).map((e) => {
           return (
@@ -23,9 +32,7 @@ export const Header: React.FC = () => {
               }}
               className="cursor-pointer"
             >
-              {e == LANG_ENUM.ZH_S ? (
-                <div className="cursor-not-allowed text-[#aaa]">{LANG_OBJ.LANG[e]}</div>
-              ) : e == lang ? (
+              {e == lang ? (
                 <b className="underline">{LANG_OBJ.LANG[e]}</b>
               ) : (
                 <div>{LANG_OBJ.LANG[e]}</div>
